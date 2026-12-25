@@ -1,5 +1,8 @@
 @import 'tailwindcss';
-@font-face{font-family:Outfit;src:url(/fonts/Outfit-500.ttf);font-weight:500}
-@font-face{font-family:Outfit;src:url(/fonts/Outfit-700.ttf);font-weight:700}
-@font-face{font-family:Outfit;src:url(/fonts/Outfit-800.ttf);font-weight:800}
-@theme { --color-brand:#FA4614; }
+/* Montserrat stands in for the brand font. To switch: add Fieldwork files here as font-family Fieldwork (weights 200, 600, 700, 900). */
+@font-face{font-family:Montserrat;font-weight:200;src:url(/fonts/Montserrat-200.woff2)}
+@font-face{font-family:Montserrat;font-weight:600;src:url(/fonts/Montserrat-600.woff2)}
+@font-face{font-family:Montserrat;font-weight:700;src:url(/fonts/Montserrat-700.woff2)}
+@font-face{font-family:Montserrat;font-weight:900;src:url(/fonts/Montserrat-900.woff2)}
+/* Colours from the event print files (approved design v3). Canvas colours: C in src/lib/render.ts */
+:root{--ox:#570F16;--deep:#5C040D;--cream:#FAE2B5;--ink:#691311;--accent:#8F1820}

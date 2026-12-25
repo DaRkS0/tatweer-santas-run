@@ -20,20 +20,21 @@
 		onsave({ ...draft });
 		msg = 'Saved. Applies from the next game.';
 	}
-	const fields: [Exclude<keyof Settings, 'hit'>, string, number][] = [
+	const fields: [Exclude<keyof Settings, 'hit' | 'best'>, string, number][] = [
 		['timer', 'Game time (s)', 1],
 		['startSpeed', 'Start speed (px/s)', 10],
 		['ramp', 'Speed ramp (px/s every second)', 1],
 		['gap', 'Obstacle spacing (avg s, lower = more)', 0.1],
 		['dtWindow', 'Double-tap window (ms)', 10],
 		['idle', 'Idle → attract (s)', 1],
+		['how', 'How-to screen (s, 0 = skip)', 1],
 		['volume', 'Volume (0–1)', 0.05]
 	];
 </script>
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="absolute inset-0 z-50 grid place-items-center bg-black/80 text-white" onpointerdown={(e) => e.stopPropagation()}>
-	<div class="w-[860px] rounded-[40px] bg-[#132a4f] p-14 text-3xl shadow-2xl">
+	<div class="w-[860px] rounded-[40px] bg-[#3c0a10] p-14 text-3xl shadow-2xl">
 		<div class="mb-10 flex items-center justify-between">
 			<h2 class="text-5xl font-extrabold">Admin</h2>
 			<button class="btn bg-white/15" onclick={onclose}>Close</button>
@@ -62,18 +63,22 @@
 						<option value="gameover">Game over</option>
 					</select>
 				</label>
+				<label class="flex items-center justify-between gap-6">
+					<span>Show "score to beat" on the start screen<br /><small class="opacity-70">Kept until the app restarts, never stored</small></span>
+					<input type="checkbox" class="h-12 w-12" bind:checked={draft.best} />
+				</label>
 				<div class="flex items-center justify-between border-t border-white/20 pt-6">
 					<span>Games played: <b data-testid="plays">{plays}</b></span>
 					<button class="btn bg-white/10" onclick={onresetplays}>Reset count</button>
 				</div>
 				<div class="flex flex-wrap gap-4 pt-4">
-					<button class="btn bg-[#FA4616]" onclick={save}>Save</button>
+					<button class="btn bg-[#FAE2B5] text-[#691311]" onclick={save}>Save</button>
 					<button class="btn bg-white/10" onclick={() => (draft = { ...DEFAULTS })}>Defaults</button>
 					<button class="btn bg-white/10" onclick={() => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())}>Fullscreen</button>
 				</div>
 			</div>
 		{/if}
-		{#if msg}<p class="mt-8 text-center text-[#ffb59c]">{msg}</p>{/if}
+		{#if msg}<p class="mt-8 text-center text-[#FAE2B5]">{msg}</p>{/if}
 	</div>
 </div>
 
