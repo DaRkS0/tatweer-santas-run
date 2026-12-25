@@ -8,7 +8,7 @@ SvelteKit 3 + Svelte 5 runes + Tailwind 4 + Vite 8, `@sveltejs/adapter-static` (
 ## Structure
 - `src/lib/engine.ts` — pure rules (physics, jump/double-tap, spawn, canes, sleigh ride, streak, sprint, collisions, score, rating, settings normalisation). No DOM. Tested.
 - `src/lib/render.ts` — canvas drawing + **`ASSETS` map** (one place to swap sprites in `static/assets/`), particles, pop-up labels.
-- `src/lib/audio.ts` — synthesised effects and sleigh-bell groove. Each candy cane plays the next Jingle Bells note. No sound files.
+- `src/lib/audio.ts` — synthesised effects and sleigh-bell groove. Every candy cane plays the same short coin sound. No sound files.
 - `src/routes/+page.svelte` — screen flow (attract → how → countdown → play → thanks → attract), input, idle, `window.__sr()` debug state.
 - `src/lib/Admin.svelte` — password-gated settings overlay.
 - `tests/engine.test.ts` — `node --test` (Node ≥23 strips TS types).

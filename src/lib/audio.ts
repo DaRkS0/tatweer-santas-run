@@ -6,10 +6,7 @@ let noise: AudioBuffer;
 let playing = false;
 let nextAt = 0;
 let step = 0;
-let note = 0;
 
-// Jingle Bells chorus (J. L. Pierpont, 1857, public domain) as semitones from G4. Every candy cane plays the next note.
-const TUNE = [4, 4, 4, 4, 4, 4, 4, 7, 0, 2, 4, 5, 5, 5, 5, 5, 4, 4, 4, 4, 2, 2, 4, 2, 7, 4, 4, 4, 4, 4, 4, 4, 7, 0, 2, 4, 5, 5, 5, 5, 5, 4, 4, 4, 7, 7, 5, 2, 0];
 const hz = (semi: number) => 392 * 2 ** (semi / 12);
 
 export async function init(volume: number) {
@@ -81,9 +78,10 @@ const run = (semis: number[], gap: number, peak = 0.13) => semis.forEach((n, i) 
 export function sfx(name: string) {
 	if (!on()) return;
 	if (name === 'cane') {
-		const f = hz(TUNE[note++ % TUNE.length]) * 2;
-		tone(f, 0.8, 0.2, 'triangle', 0, 0, 0.7);
-		tone(f * 2, 0.4, 0.06, 'sine', 0, 0, 0.5);
+		// one bright coin "ding" for every cane: a tiny grace note, then a clear ring a fifth above
+		tone(1175, 0.07, 0.13, 'triangle');
+		tone(1760, 0.34, 0.2, 'triangle', 0.055);
+		tone(3520, 0.2, 0.05, 'sine', 0.055);
 	} else if (name === 'jump') tone(300, 0.2, 0.16, 'sine', 0, 620);
 	else if (name === 'high') tone(480, 0.28, 0.16, 'sine', 0, 1150);
 	else if (name === 'land') hiss(0.1, 0.12, 'lowpass', 700);
@@ -100,7 +98,7 @@ export function sfx(name: string) {
 
 export function music(play: boolean) {
 	playing = play;
-	step = note = 0;
+	step = 0;
 	nextAt = 0;
 }
 // Sleigh-bell groove with a walking bass, called every frame. Speeds up with Santa; fuller during a ride or the sprint.
