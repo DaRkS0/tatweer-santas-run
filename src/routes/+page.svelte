@@ -192,11 +192,11 @@
 	</div>
 {/snippet}
 
-<div class="fixed inset-0 grid place-items-center overflow-hidden bg-black">
+<div class="fixed inset-0 overflow-hidden bg-black">
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div
-		class="stage relative shrink-0 overflow-hidden text-white"
-		style="width:{W}px;height:{H}px;transform:scale({scale})"
+		class="stage overflow-hidden text-white"
+		style="width:{W}px;height:{H}px;transform:translate(-50%,-50%) scale({scale})"
 		onpointerdown={pointerdown}
 		onpointerup={release}
 		onpointercancel={release}
@@ -271,7 +271,7 @@
 		overscroll-behavior: none;
 		font-family: Fieldwork, Montserrat, system-ui, sans-serif;
 	}
-	.stage { background: var(--ox); font-weight: 600; }
+	.stage { position: absolute; left: 50%; top: 50%; background: var(--ox); font-weight: 600; }
 	.abs { position: absolute; max-width: none; white-space: nowrap; }
 	.center { left: 0; right: 0; text-align: center; }
 	.thin { font-weight: 200; line-height: 1; text-transform: uppercase; }
