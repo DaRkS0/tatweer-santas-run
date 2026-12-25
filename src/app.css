@@ -1,0 +1,5 @@
+@import 'tailwindcss';
+@font-face{font-family:Outfit;src:url(/fonts/Outfit-500.ttf);font-weight:500}
+@font-face{font-family:Outfit;src:url(/fonts/Outfit-700.ttf);font-weight:700}
+@font-face{font-family:Outfit;src:url(/fonts/Outfit-800.ttf);font-weight:800}
+@theme { --color-brand:#FA4614; }
