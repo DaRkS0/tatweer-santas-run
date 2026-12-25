@@ -10,7 +10,7 @@ export default defineConfig(({ mode }) => ({
 		tailwindcss(),
 		sveltekit({
 			compilerOptions: { runes: ({ filename }) => (filename.split(/[/\\]/).includes('node_modules') ? undefined : true) },
-			adapter: adapter()
+			adapter: adapter(), serviceWorker: { register: false }
 		})
 	]
 }));

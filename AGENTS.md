@@ -18,6 +18,10 @@ SvelteKit 3 + Svelte 5 runes + Tailwind 4 + Vite 8, `@sveltejs/adapter-static` (
 - dev: `npx -y pnpm@12 dev` · build: `npx -y pnpm@12 build` · preview: `npx -y pnpm@12 preview --port 4317`
 - test: `npx -y pnpm@12 test` · typecheck: `npx -y pnpm@12 check`
 
+## Loading and offline (web)
+- `src/app.html` holds a splash with a progress bar that shows before any script. `src/lib/preload` loads every picture and font listed by the build, then removes it. New files in `static/` are picked up by themselves.
+- `src/service-worker.js` saves the whole game on the first visit, so the site then works offline. Off in the Windows app and in dev. `static/manifest.webmanifest` lets phones add it to the home screen.
+
 ## Conventions
 - Input: `pointerdown` on the stage (touch/mouse), `Space`/`ArrowUp` for keyboard. 1st tap jumps instantly; a 2nd tap within `dtWindow` ms of the jump boosts to the high apex (no delay on the normal jump).
 - Admin: **PageDown**; backups **Ctrl+Shift+A** and a **3 s long-press in the top-left 160x160 corner**. Password = `ADMIN_PASSWORD` in `.env` (default `2013`), baked into the bundle at build time (OK for an offline kiosk; never deploy this build publicly without a server check).

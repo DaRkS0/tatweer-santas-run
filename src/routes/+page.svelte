@@ -3,6 +3,7 @@
 	import { burst, clearFx, confetti, draw, fx, H, loadAssets } from '../lib/render.ts';
 	import { DEFAULTS, mult, newGame, normSettings, rating, score, step, tap, W, type Only, type State } from '../lib/engine.ts';
 	import { groove, init, music, sfx } from '../lib/audio.ts';
+	import { preload, startOffline } from '../lib/preload.ts';
 	import Admin from '../lib/Admin.svelte';
 
 	const KEY = 'santas-run.settings';
@@ -30,6 +31,7 @@
 	let scale = $state(1);
 	let canvas: HTMLCanvasElement;
 	let g: State = newGame(DEFAULTS);
+	let ready = false; // no input until everything is loaded
 	let phaseAt = 0;
 	let lastInput = 0;
 	let pressT: ReturnType<typeof setTimeout> | undefined;
@@ -57,7 +59,7 @@
 
 	async function press() {
 		lastInput = performance.now();
-		if (admin) return;
+		if (admin || !ready) return;
 		const since = performance.now() - phaseAt;
 		if (phase === 'attract') {
 			go(settings.how > 0 ? 'how' : 'countdown');
@@ -109,7 +111,10 @@
 
 	onMount(() => {
 		loadAssets();
-		document.fonts.load('900 46px Montserrat');
+		preload().then(() => {
+			ready = true;
+			startOffline(() => phase === 'attract' && !admin);
+		});
 		const fit = () => (scale = Math.min(innerWidth / W, innerHeight / H));
 		fit();
 		addEventListener('resize', fit);
