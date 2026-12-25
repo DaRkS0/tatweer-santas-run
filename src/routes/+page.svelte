@@ -81,7 +81,10 @@
 		if (!admin && phase !== 'play') burst(x, y, 10, ['#FAE2B5', '#fff', '#F5AEA6'], 0.7);
 		press();
 	}
-	const release = () => clearTimeout(pressT);
+	function release() {
+		clearTimeout(pressT);
+		if (!admin && phase !== 'play') init(settings.volume); // iPhones only unlock sound when the finger lifts
+	}
 
 	function keydown(e: KeyboardEvent) {
 		if (e.code === 'PageDown' || (e.ctrlKey && e.shiftKey && e.code === 'KeyA')) {
